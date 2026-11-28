@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Run workspace tests
+        run: cargo test --workspace
+
+      - name: Build release binary
+        run: cargo build --workspace --release
+
+      - name: Package release archive
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $dist = "dist\CleanmgrPlusModern-rs-$tag-win64"
+          New-Item -ItemType Directory -Path $dist -Force | Out-Null
+          Copy-Item "target\release\cleanmgr-plus.exe" "$dist\"
+          Copy-Item "data" "$dist\data" -Recurse
+          Remove-Item "$dist\data\bin\cleanmgr+.ini" -ErrorAction SilentlyContinue
+          Remove-Item "$dist\data\cleanmgrplus-cli.log" -ErrorAction SilentlyContinue
+          Copy-Item "README.md", "CHANGELOG.md" "$dist\"
+          Compress-Archive -Path "$dist\*" -DestinationPath "CleanmgrPlusModern-rs-$tag-win64.zip" -Force
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: CleanmgrPlusModern-rs-${{ github.ref_name }}-win64.zip
+          generate_release_notes: true

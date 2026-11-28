@@ -34,6 +34,7 @@ fn main() {
     let mut cli_clean = false;
     let mut cli_dry_run = false;
     let mut cli_silent = false;
+    let mut cli_version = false;
     let mut profile_override: Option<String> = None;
 
     for raw in &args {
@@ -46,12 +47,25 @@ fn main() {
             cli_dry_run = true;
         } else if a.eq_ignore_ascii_case("/silent") || a.eq_ignore_ascii_case("--silent") {
             cli_silent = true;
+        } else if a.eq_ignore_ascii_case("/version")
+            || a.eq_ignore_ascii_case("--version")
+            || a == "-V"
+        {
+            cli_version = true;
         } else if a.len() > 9 && a[..9].eq_ignore_ascii_case("/profile:") {
             let p = a[9..].trim().trim_matches('"').to_string();
             if !p.is_empty() {
                 profile_override = Some(p);
             }
         }
+    }
+
+    if cli_version {
+        unsafe {
+            AttachConsole(ATTACH_PARENT_PROCESS);
+        }
+        println!("cleanmgr-plus v{}", env!("CARGO_PKG_VERSION"));
+        return;
     }
 
     if let Some(ref prof) = profile_override {

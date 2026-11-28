@@ -1691,7 +1691,7 @@ impl CleanmgrApp {
                     .resizable(false)
                     .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
                     .show(ctx, |ui| {
-                        ui.label("Supported Command-Line Parameters:\n\n/preview         Scan and write cleanmgrplus-cli.log without deleting\n/autoclean       Clean selected safe items automatically\n/dryrun          Simulate cleanup without deleting files\n/silent          Suppress console output\n/profile:<path>  Use a custom .ini profile");
+                        ui.label("Supported Command-Line Parameters:\n\n/preview         Scan and write cleanmgrplus-cli.log without deleting\n/autoclean       Clean selected safe items automatically\n/dryrun          Simulate cleanup without deleting files\n/silent          Suppress console output\n/profile:<path>  Use a custom .ini profile\n/version         Print binary version and exit");
                         ui.add_space(10.0);
                         if ui.button("OK").clicked() {
                             keep = false;

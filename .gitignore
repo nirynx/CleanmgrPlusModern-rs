@@ -1,0 +1,7 @@
+/target/
+/dist/
+**/*.rs.bk
+*.pdb
+*.zip
+data/bin/cleanmgr+.ini
+data/cleanmgrplus-cli.log
