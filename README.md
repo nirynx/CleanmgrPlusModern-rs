@@ -2,7 +2,7 @@
 
 # Cleanmgr+ Modern (Rust)
 
-**A fast, safety-first Windows 10 & Windows 11 disk cleanup utility rewritten in Rust.**
+**A fast, safety-first Windows 10 & Windows 11 disk cleanup utility written in Rust.**
 
 [![Version](https://img.shields.io/badge/version-v2.0.0-0078D4?style=for-the-badge)](https://github.com/nirynx/CleanmgrPlusModern-rs/releases)
 [![Rust](https://img.shields.io/badge/Rust-2021%20%7C%201.94%2B-orange?style=for-the-badge&logo=rust)](https://www.rust-lang.org/)
