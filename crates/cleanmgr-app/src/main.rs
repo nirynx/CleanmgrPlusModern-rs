@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod embedded_data;
 mod gui;
 mod locale;
 mod theme;
@@ -277,5 +278,5 @@ pub fn resolve_data_directory(base_dir: &Path) -> PathBuf {
         }
     }
 
-    base_dir.to_path_buf()
+    embedded_data::ensure_standalone_data_dir(base_dir)
 }

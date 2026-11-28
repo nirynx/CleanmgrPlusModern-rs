@@ -25,21 +25,34 @@ jobs:
       - name: Build release binary
         run: cargo build --workspace --release
 
-      - name: Package release archive
+      - name: Stage standalone executable and portable archive
         shell: pwsh
         run: |
           $tag = "${{ github.ref_name }}"
-          $dist = "dist\CleanmgrPlusModern-rs-$tag-win64"
-          New-Item -ItemType Directory -Path $dist -Force | Out-Null
-          Copy-Item "target\release\cleanmgr-plus.exe" "$dist\"
-          Copy-Item "data" "$dist\data" -Recurse
-          Remove-Item "$dist\data\bin\cleanmgr+.ini" -ErrorAction SilentlyContinue
-          Remove-Item "$dist\data\cleanmgrplus-cli.log" -ErrorAction SilentlyContinue
-          Copy-Item "README.md", "CHANGELOG.md" "$dist\"
-          Compress-Archive -Path "$dist\*" -DestinationPath "CleanmgrPlusModern-rs-$tag-win64.zip" -Force
+          $exeSource = "target\release\cleanmgr-plus.exe"
+          if (-not (Test-Path $exeSource)) {
+            throw "Release binary not found at $exeSource"
+          }
+
+          New-Item -ItemType Directory -Path "dist" -Force | Out-Null
+          $standaloneExe = "dist\cleanmgr-plus.exe"
+          Copy-Item $exeSource $standaloneExe -Force
+
+          $bundleDir = "dist\CleanmgrPlusModern-rs-$tag-win64"
+          New-Item -ItemType Directory -Path $bundleDir -Force | Out-Null
+          Copy-Item $exeSource "$bundleDir\cleanmgr-plus.exe" -Force
+          Copy-Item "data" "$bundleDir\data" -Recurse -Force
+          Remove-Item "$bundleDir\data\bin\cleanmgr+.ini" -ErrorAction SilentlyContinue
+          Remove-Item "$bundleDir\data\cleanmgrplus-cli.log" -ErrorAction SilentlyContinue
+          Copy-Item "README.md", "CHANGELOG.md" "$bundleDir\" -Force
+
+          Compress-Archive -Path "$bundleDir\*" -DestinationPath "dist\CleanmgrPlusModern-rs-$tag-win64.zip" -Force
+          Get-ChildItem "dist"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: CleanmgrPlusModern-rs-${{ github.ref_name }}-win64.zip
+          files: |
+            dist/cleanmgr-plus.exe
+            dist/CleanmgrPlusModern-rs-${{ github.ref_name }}-win64.zip
           generate_release_notes: true
