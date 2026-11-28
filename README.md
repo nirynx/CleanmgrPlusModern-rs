@@ -17,19 +17,19 @@
 
 ## Overview
 
-**Cleanmgr+ Modern (Rust)** is a clean-room native Rust rewrite of `CleanmgrPlusModern`. It pairs direct Win32 API filesystem traversal (`windows-sys`) and `rayon` parallel scanning with an `eframe`/`egui` desktop UI and a headless CLI runner—eliminating the .NET Framework runtime dependency while preserving full compatibility with `.ini` profiles, `ui.ini` themes, `windata.ini` descriptions, and `.csc` cleanup scripts.
+**Cleanmgr+ Modern (Rust)** is a clean-room native Rust rewrite of `CleanmgrPlusModern`. It pairs direct Win32 API filesystem traversal (`windows-sys`) and `rayon` parallel scanning with an `eframe`/`egui` desktop UI and a headless CLI runner thus eliminating the .NET Framework runtime dependency while preserving full compatibility with `.ini` profiles, `ui.ini` themes, `windata.ini` descriptions, and `.csc` cleanup scripts.
 
 ---
 
 ## Features
 
-- **64 Cleanup Modules Out of the Box** — 27 classic Windows Built-in cleaners, 10 Windows 11 Modern high-recovery cleaners, and 27 community/app `.csc` scripts.
-- **High-Speed Parallel Scanning** — Uses Win32 `FindFirstFileExW` (`FindExInfoBasic` + `FIND_FIRST_EX_LARGE_FETCH`) across a `rayon` thread pool (2–8 threads) for fast previews, then executes cleanups sequentially to prevent service/DISM contention.
-- **Dry-Run Simulation Mode** — Toggle `DRY-RUN` in the header or pass `/dryrun` on the CLI to inspect exact byte counts, file counts, and commands with zero filesystem or registry mutations.
+- **64 Cleanup Modules Out of the Box** : 27 classic Windows Built-in cleaners, 10 Windows 11 Modern high-recovery cleaners, and 27 community/app `.csc` scripts.
+- **High-Speed Parallel Scanning** : Uses Win32 `FindFirstFileExW` (`FindExInfoBasic` + `FIND_FIRST_EX_LARGE_FETCH`) across a `rayon` thread pool (2–8 threads) for fast previews, then executes cleanups sequentially to prevent service/DISM contention.
+- **Dry-Run Simulation Mode** : Toggle `DRY-RUN` in the header or pass `/dryrun` on the CLI to inspect exact byte counts, file counts, and commands with zero filesystem or registry mutations.
 - **Full `.csc` Script Engine** — Supports `[Info]`, `[Variables]`, `[Files]` (`DeleteFile`, `DeleteDir`, `DeleteRegKey`, `Start`, `Exec`, `TaskKill`, `Detect`, `Calc`, `Echo`), wildcard profile matching, and `$MozillaProfileCache$` / `$MozillaProfileRoot$` expansion.
-- **18 Built-in UI Themes** — Loads `Light (default)` plus all 17 themes from `data/bin/packages/ui.ini` (including Dark, Terminal, Electron, Vue, Azure, Monokai Dark, Solarized Dark, and more).
-- **Reversible System Actions** — Supports Undo/Revert for `CompactOS` compression and Windows Hibernation (`powercfg /hibernate on`).
-- **Windows Service Awareness** — Safely pauses and restores `wuauserv`, `bits`, `dosvc`, `Spooler`, and `msiserver` around cache cleanup, and skips `SoftwareDistribution` cleanup when a Windows Update reboot is pending.
+- **18 Built-in UI Themes** : Loads `Light (default)` plus all 17 themes from `data/bin/packages/ui.ini` (including Dark, Terminal, Electron, Vue, Azure, Monokai Dark, Solarized Dark, and more).
+- **Reversible System Actions** : Supports Undo/Revert for `CompactOS` compression and Windows Hibernation (`powercfg /hibernate on`).
+- **Windows Service Awareness** : Safely pauses and restores `wuauserv`, `bits`, `dosvc`, `Spooler`, and `msiserver` around cache cleanup, and skips `SoftwareDistribution` cleanup when a Windows Update reboot is pending.
 
 ---
 
