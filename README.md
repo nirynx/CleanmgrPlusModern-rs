@@ -95,7 +95,7 @@ See [CHANGELOG.md](CHANGELOG.md) for detailed release notes.
 </details>
 
 <details>
-<summary><strong>+ more (.csc Script Modules — 27 included)</strong></summary>
+<summary><strong>+ more (.csc Script Modules : 27 included)</strong></summary>
 
 Includes ready-to-use scripts in `data/scripts/` for Adobe Media Cache, Brave, Chrome (Cache & History), Discord, Edge, Epic/Battle.net/EA/Ubisoft, Firefox, Opera, Spotify & Steam, Teams & Slack, Telegram/WhatsApp/Zoom, VS Code, Vivaldi, Waterfox, Windows Defender, Downloads, Error Reporting, Event Viewer Logs, Font Cache, Icon Cache, Installer PatchCache, Windows Logs, MUICache, Remote Desktop Cache, Shadow Copies, and Update Logs.
 
