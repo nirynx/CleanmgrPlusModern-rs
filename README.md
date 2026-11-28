@@ -15,13 +15,13 @@
 
 ---
 
-## ✨ Overview
+## Overview
 
 **Cleanmgr+ Modern (Rust)** is a clean-room native Rust rewrite of `CleanmgrPlusModern`. It pairs direct Win32 API filesystem traversal (`windows-sys`) and `rayon` parallel scanning with an `eframe`/`egui` desktop UI and a headless CLI runner—eliminating the .NET Framework runtime dependency while preserving full compatibility with `.ini` profiles, `ui.ini` themes, `windata.ini` descriptions, and `.csc` cleanup scripts.
 
 ---
 
-## 🚀 Features
+## Features
 
 - **64 Cleanup Modules Out of the Box** — 27 classic Windows Built-in cleaners, 10 Windows 11 Modern high-recovery cleaners, and 27 community/app `.csc` scripts.
 - **High-Speed Parallel Scanning** — Uses Win32 `FindFirstFileExW` (`FindExInfoBasic` + `FIND_FIRST_EX_LARGE_FETCH`) across a `rayon` thread pool (2–8 threads) for fast previews, then executes cleanups sequentially to prevent service/DISM contention.
@@ -33,7 +33,7 @@
 
 ---
 
-## 📦 Versions
+## Versions
 
 | Version | Date | Stack | Highlights |
 | :--- | :--- | :--- | :--- |
@@ -44,7 +44,7 @@ See [CHANGELOG.md](CHANGELOG.md) for detailed release notes.
 
 ---
 
-## 🧹 Cleanup Modules
+## Cleanup Modules
 
 <details>
 <summary><strong>Windows Built-in Cleaners (27 modules)</strong></summary>
@@ -103,7 +103,7 @@ Includes ready-to-use scripts in `data/scripts/` for Adobe Media Cache, Brave, C
 
 ---
 
-## 🛡️ Safety Architecture
+## Safety Architecture
 
 | Protection | How It Works |
 | :--- | :--- |
@@ -115,7 +115,7 @@ Includes ready-to-use scripts in `data/scripts/` for Adobe Media Cache, Brave, C
 
 ---
 
-## ⌨️ CLI Usage
+## CLI Usage
 
 `cleanmgr-plus.exe` supports both interactive GUI launch (no flags) and headless automation:
 
@@ -141,7 +141,7 @@ Includes ready-to-use scripts in `data/scripts/` for Adobe Media Cache, Brave, C
 
 ---
 
-## 🛠️ Build from Source
+## Build from Source
 
 **Requirements:** Windows 10/11 (x64) and Rust 1.94+ (`x86_64-pc-windows-msvc` or `x86_64-pc-windows-gnu`).
 
@@ -155,7 +155,7 @@ cargo build --workspace --release
 
 ---
 
-## 🗂️ Workspace Layout
+## Workspace Layout
 
 ```text
 CleanmgrPlusModern-rs/
@@ -172,7 +172,7 @@ CleanmgrPlusModern-rs/
 
 ---
 
-## 🏷️ Creating a GitHub Release (Version Tag)
+## Creating a GitHub Release (Version Tag)
 
 Tagging a commit with `v*` triggers `.github/workflows/release.yml`, which builds `cleanmgr-plus.exe`, runs the test suite, and publishes a downloadable `.zip` release on GitHub:
 
