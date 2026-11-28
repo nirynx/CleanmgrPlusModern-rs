@@ -1,0 +1,23 @@
+[package]
+name = "cleanmgr-app"
+version = "2.0.0"
+edition = "2021"
+description = "Cleanmgr+ Modern Windows 11 Edition GUI and CLI rewritten in Rust"
+
+[[bin]]
+name = "cleanmgr-plus"
+path = "src/main.rs"
+
+[dependencies]
+cleanmgr-core = { path = "../cleanmgr-core" }
+eframe = "0.31"
+rfd = "0.15"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_Console",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winres = "0.1"

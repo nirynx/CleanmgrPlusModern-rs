@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/cleanmgr-core",
+    "crates/cleanmgr-app",
+]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = "symbols"
